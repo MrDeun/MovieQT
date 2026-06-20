@@ -1,21 +1,20 @@
 add_rules("mode.debug", "mode.release")
 
-includes("@builtin/qt")
 add_languages("c++23")
+    add_requires("nlohmann_json")
 
 target("MovieQT")
-    add_rules("qt.widgetapp_static")
-    add_headerfiles("src/*.h")
+    add_rules("qt.widgetapp")
+    add_frameworks("QtNetwork")
+add_packages("nlohmann_json")
+    
+    add_headerfiles("src/include/*.h")
     add_files("src/*.cpp")
+    add_files("src/lib/*.cpp")
     add_files("src/mainwindow.ui")
-
     -- add files with Q_OBJECT meta (only for qt.moc)
-    add_files("src/mainwindow.h")
-
-    -- add plugin: QSvgPlugin (optional)
-    -- add_frameworks("QtSvg")
-    -- qt_add_static_plugins("QSvgPlugin", {linkdirs = "plugins/imageformats", links = {"qsvg"}})
-
+      add_files("src/mainwindow.h")
+    add_files("src/include/moviedb.h")
 --
 -- If you want to known more usage about xmake, please see https://xmake.io
 --

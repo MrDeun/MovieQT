@@ -8,18 +8,14 @@ class MainWindow;
 }
 
 class MainWindow : public QMainWindow {
-  Q_OBJECT
+    Q_OBJECT
 
-public:
-  explicit MainWindow(QWidget *parent = nullptr);
-  ~MainWindow() override;
-  auto operator=(const MainWindow &) -> MainWindow & = delete;
-  auto operator=(MainWindow &&) -> MainWindow & = delete;
-  MainWindow(const MainWindow &) = delete;
-  MainWindow(MainWindow &&) = delete;
+  public:
+    explicit MainWindow(QWidget *parent = 0);
+    ~MainWindow();
 
-private:
-  Ui::MainWindow *ui;
+  private:
+    Ui::MainWindow *ui;
 };
 
 #endif // MAINWINDOW_H
